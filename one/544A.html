@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!--kb-theme:v3--><script>(function(){var d=document.documentElement,
+m=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=m&&m[1];
+if(!t){try{t=localStorage.getItem('fdb-theme')}catch(e){}}
+if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
+try{if(window.top!==window.self)d.classList.add('kb-embed')}catch(e){d.classList.add('kb-embed')}})();</script>
+<style id="kb-theme">
+:root{--kb-fg:#1f1f1e;--kb-line:#d6d5ce;--kb-hover:rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}
+/* スイッチ本体（トラック） */
+:root{--kb-trk:#e8e7e1;--kb-knob:#fff;--kb-ico:#d08a00;--kb-dim:#a9a79f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}}
+:root[data-theme="dark"]{--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}
+:root button.kb-theme.kb-theme{-webkit-appearance:none;appearance:none;position:relative;display:inline-block;box-sizing:border-box;
+width:54px;height:30px;min-width:54px;min-height:0;padding:0;border:1px solid var(--kb-line);border-radius:15px;background:var(--kb-trk);
+color:var(--kb-fg);font-size:0;line-height:0;cursor:pointer;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);vertical-align:middle;flex-shrink:0;
+overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+:root button.kb-theme.kb-theme:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}
+:root button.kb-theme.kb-theme svg{display:block;width:100%;height:100%}
+/* 両端の小さなアイコン（つまみが無い側だけ見える） */
+:root button.kb-theme.kb-theme .kb-trk{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;color:var(--kb-dim);transition:opacity .3s}
+:root button.kb-theme.kb-theme .kb-l{left:7px;opacity:0}
+:root button.kb-theme.kb-theme .kb-r{right:7px;opacity:1}
+/* つまみ */
+:root button.kb-theme.kb-theme .kb-knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--kb-knob);
+color:var(--kb-ico);box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.06);transform:translateX(0);
+transition:transform .32s cubic-bezier(.3,1.35,.5,1),background .3s,color .3s}
+:root button.kb-theme.kb-theme:active .kb-knob{width:28px}
+:root button.kb-theme.kb-theme .kb-knob svg{position:absolute;inset:0;margin:auto;width:15px;height:15px;transition:opacity .25s,transform .35s}
+:root button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:1;transform:none}
+:root button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+/* ダーク表示中：つまみを右へ */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-l{opacity:1}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-r{opacity:0}}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-l{opacity:1}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-r{opacity:0}
+@media (prefers-reduced-motion:reduce){:root button.kb-theme.kb-theme *{transition:none!important}}
+/* 全ページ共通の置き場所：ページ右上の角 */
+:root button.kb-theme.kb-theme.kb-corner{position:absolute;top:12px;right:16px;z-index:60;margin:0;float:none}
+@media (max-width:700px){:root button.kb-theme.kb-theme.kb-corner{top:10px;right:12px}}
+/* 右上のスイッチの下に見えない「よけ」を置き、見出しの文字やボタンがスイッチと重ならないようにする */
+.kb-spacer{float:right;width:84px;height:46px;pointer-events:none}
+@media (max-width:700px){.kb-spacer{width:76px;height:44px}}
+html.kb-embed .kb-spacer{display:none}
+html.kb-embed button.kb-theme[data-kb]{display:none}
+
+</style><!--/kb-theme-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>544A ＧＭＳグループ｜分析ダッシュボード</title>
+<script>(function(){let t;try{t=localStorage.getItem('fdb-theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/one.css?v=202612261411">
+<!--mobile-fix:v1--><style id="mobile-fix">
+.mf-spacer{display:none}
+html.mf-sa .mf-spacer{display:block;height:calc(env(safe-area-inset-bottom,0px) + 110px)}
+html.mf-sa .detail .inner{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 140px)}
+</style><script>(function(){try{if(window.top!==window.self)return;
+var sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+var touch=matchMedia('(pointer: coarse)').matches;
+if(sa||touch)document.documentElement.classList.add('mf-sa');}catch(e){}})();</script><!--/mobile-fix--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--><!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/kabu-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/kabu-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/kabu-charts/apple-touch-icon.png?v=4"><!--/site-icon--></head>
+<body><!--kb-btn--><button class="tbtn kb-theme kb-corner" id="theme" type="button" aria-label="明暗を切り替え（ライト／ダーク）" title="明暗を切り替え（ライト／ダーク）"><span class="kb-trk kb-l"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg></span><span class="kb-trk kb-r"><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span><span class="kb-knob"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span></button><div class="kb-spacer" aria-hidden="true"></div><!--/kb-btn-->
+<div class="wrap">
+<header>
+  <h1 id="h-name"></h1><span class="cd" id="h-code"></span>
+  <span class="px" id="h-px"></span><span class="chg" id="h-chg"></span>
+  <span class="meta" id="h-meta"></span>
+  <span class="sp"><button class="tbtn" id="watchbtn" hidden>☆ 監視銘柄に追加</button><a class="tbtn" href="../index.html" style="text-decoration:none">トップ</a><a class="tbtn" href="index.html" style="text-decoration:none">銘柄一覧</a></span>
+</header>
+<div class="wbox" id="wbox" hidden></div>
+<div class="valline" id="valline" hidden></div>
+<div class="co1"><p class="biz" id="biz"></p>
+<p class="bizlink" id="bizlink" hidden></p>
+<p class="empline" id="empline" hidden></p></div>
+
+<section class="card" id="sigcard">
+  <div class="hero">
+    <div>
+      <div class="big" id="big"></div>
+      <div class="n1" id="notes"></div>
+      <div class="plan" id="plan"></div>
+    </div>
+    <div class="quad" id="quad"></div>
+  </div>
+  <div class="sigfoot"><button class="tgl" id="sig-tgl" aria-expanded="false" title="内訳・推移"><span class="tri">▾</span> 内訳</button></div>
+  <div class="sigdet" id="sigdet" hidden>
+    <div><h5>テクニカルの内訳</h5><div id="partsT"></div></div>
+    <div><h5>ファンダメンタルの内訳</h5><div id="partsF"></div></div>
+    <div><h5>テクニカルスコアの推移</h5><div class="spk" id="spk"></div></div>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="lcol">
+  <section class="card" id="chartcard">
+    <div id="cbar"><h2>チャート</h2>
+      <button id="b-tf" type="button"></button><button type="button" data-pg="tr">トレンド<s>系</s><em></em></button><button type="button" data-pg="os">オシレーター<s>系</s><em></em></button><button type="button" data-pg="sg"><s>売買</s>サイン<em></em></button><button type="button" id="b-ln">線</button>
+      <span class="gap"></span><a id="b-one" title="個別チャートを開く">個別 ›</a><button id="b-big" type="button" title="画面いっぱいに広げる" aria-label="画面いっぱいに広げる"><svg viewBox="0 0 20 20"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></button>
+    </div>
+    <div class="cpop" id="tpop" hidden></div>
+    <div class="cpop" id="lpop" hidden><button data-t="cur" class="on">カーソル</button><button data-t="line">トレンドライン</button><button data-t="hl">水平線</button><button data-t="fib">フィボナッチ</button><button data-t="ms">ものさし（値幅と率）</button><hr><button data-x="u">最後の線を消す</button><button data-x="c">線をすべて消す</button></div>
+    <div class="cpop" id="ch-det" data-g="tr" hidden>
+      <div class="ctab"><button type="button" data-pg="tr">トレンド系<em></em></button><button type="button" data-pg="os">オシレーター系<em></em></button><button type="button" data-pg="sg">売買サイン<em></em></button><button type="button" id="cdx" aria-label="閉じる">×</button></div>
+      <div class="lg p-tr"><label><input type="checkbox" id="cb-vp" checked>価格帯別出来高を重ねる</label></div>
+      <div id="indsel"></div>
+      <div class="p-sg">
+        <div class="lg"><label><input type="checkbox" id="cb-mk" checked>売買サインを表示</label><label><input type="checkbox" id="cb-lv" checked>IN・利確・損切りの線を表示</label></div>
+        <div class="lg sgopt" id="sgopt"><span class="sgkinds" id="sgkinds"></span></div>
+        <div class="lg sgopt" id="sgopt2">
+          <div class="seg" id="sgstyle"><button type="button" data-st="label">ラベル（買・売）</button><button type="button" data-st="tri">大きい三角</button></div>
+          <label><input type="checkbox" id="sgvl">縦線も引く</label>
+          <button type="button" class="sgbtn" id="sgdef">既定に戻す</button><button type="button" class="sgbtn" id="sgnone">すべて外す</button>
+        </div>
+        <div class="lvbar" id="lvbar"></div>
+      </div>
+    </div>
+    <div id="chart"><canvas id="ccv"></canvas><div id="cleg"></div><div id="vmt" class="seg" hidden><button type="button" data-m="v">出来高</button><button type="button" data-m="a">売買代金</button></div><div id="chint" hidden></div><div id="cmsg" hidden></div></div>
+    <div id="cbot"><div id="crg"></div><span class="gap"></span><button id="cz-out" type="button" title="縮小" aria-label="縮小">−</button><button id="cz-in" type="button" title="拡大" aria-label="拡大">＋</button></div>
+  </section>
+  <section class="card" id="bscard"><div class="bsgrid"><div class="fp" id="fp-bs"></div><div class="fp" id="fp-holders"></div></div></section>
+  </div>
+
+  <div class="rcol">
+  <section class="card" id="jkcard">
+    <h2><span style="white-space:nowrap">需給</span> <span class="hint" id="jk-hint"></span><a class="jklink" id="jk-link" href="#">需給分析で詳しく ›</a></h2>
+    <div class="jkg" id="jkg"></div>
+    <div class="jkf" id="jkf"></div>
+  </section>
+  <section class="card" id="fundcard">
+    <h2>ファンダメンタル <span class="hint" id="f-hint"></span></h2>
+    <div class="jcards" id="jcards"></div>
+    <div class="fgrid" id="fgrid"><div class="fp" id="fp-annual"></div><div class="fp" id="fp-cf"></div><div class="fp" id="fp-q"></div><div class="fp" id="fp-div"></div></div>
+    <div class="meta" id="fmeta"></div>
+  </section>
+  </div>
+</div>
+<section class="card" id="ancard" hidden>
+  <h2><span style="white-space:nowrap">アナリスト予想</span> <span class="hint" id="an-hint"></span><a class="jklink" id="an-link" href="../list.html#rank=an:cnt">アナリスト予想ランキング ›</a></h2>
+  <div class="angrid"><div id="an-t"></div><div id="an-b"></div><div class="ancs" id="an-cw"><div id="an-cs"></div><div id="an-ct"></div></div><div id="an-c"></div></div>
+  <div class="anfoot"><button class="tgl" id="an-tgl" aria-expanded="false"><span class="tri">▾</span> <span class="pc">アナリストごとの目標株価・投資判断</span><span class="sp">業績予想・決算サプライズ・アナリスト別</span></button></div>
+  <div id="an-det" hidden><div id="an-u"></div></div>
+</section>
+<section class="card" id="aicard" hidden>
+  <h2><span style="white-space:nowrap">AI予想</span> <span class="hint" id="ai-hint"></span><a class="jklink" href="../ai_yosou.html#rk">AI予想ランキング ›</a></h2>
+  <div class="aigrid"><div id="ai-t"></div><div id="ai-fan"></div></div>
+  <div id="ai-ref"></div>
+</section>
+<section class="card" id="sncard" hidden>
+  <h2><span style="white-space:nowrap">センチメント</span> <span class="hint" id="sn-hint"></span><a class="jklink" href="../sentiment.html#rk">センチメントランキング ›</a></h2>
+  <div class="sngrid"><div id="sn-n"></div><div id="sn-f"></div><div id="sn-r"></div></div>
+</section>
+<section class="card" id="cocard" hidden>
+  <h2><span style="white-space:nowrap">同業他社・関連企業</span> <span class="hint" id="co-hint"></span></h2>
+  <div class="cogrid"><div id="co-peer"></div><div id="co-rel"></div></div>
+</section>
+<footer><span></span><span id="gen"></span></footer>
+</div>
+<div id="tip"></div>
+<script src="assets/watch.js"></script>
+<script>const DATA={"info":{"code":"544A","name":"ＧＭＳグループ","market":"プライム","sector":"機械","date":"2026-12-25","price":259.0,"chg":0.0,"chgp":0.0,"biz":"","url":"","fdate":""},"px":{"show":750,"d":["2026-04-02","2026-04-03","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-30","2026-05-01","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-25","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"],"o":[417,410,421,418,415,420,416,412,410,407,407,412,411,406,401,391,395,395,391,391,380,390,396,393,390,385,393,386,380,381,366,365,360,364,360,357,358,361,365,353,343,357,375,369,373,364,360,353,355,360,364,375,373,374,366,359,361,360,360,362,360,360,359,358,361,358,355,360,361,360,358,360,359,358,360,360,361,360,360,360,357,357,357,355,360,359,361,360,340,335,332,350,354,375,370,367,364,367,361,355,348,345,344,346,348,342,342,340,326,327,327,323,331,333,330,327,327,322,321.1,326,325,325,321,318,318,322,319,318,320,323,328,321,318,320,324,328,326,322,319,320,318,320,318,314,312,285,282,284,288,266,270,270,261,260,256,250,246,244,244,249,252,244,246,252,257,251,251,252,252,253,252,256,255,254,253,250,255,251,253,258],"h":[419,429,423,420,423,423,417,420,415,410,417,415,411,408,402,397,401,395,396,391,395,403,402,396,392,395,393,392,389,383,373,378,368,364,362,359,363,375,369,353,359,361,388,376,373,366,362,357,369,363,384,379,375,381,366,362,362,361,365,364,363,364,362,361,361,360,361,362,363,362,363,364,361,361,361,361,361,362,362,361,358,359,358,361,361,361,361,361,340,336,349,357,377,375,372,371,368,368,364,356,349,348,349,350,351,344,346,340,334,331,329,331,333,334,332,329,331,324,326,327,328,326,323,321,322,322,323,322,323,329,328,322,322,322,331,329,327,323,321,321,321,321,318,315,315,291,284,286,293,271,275,270,264,261,258,251,249,247,251,255,252,250,259,259,257,254,255,255,256,254,256,258,255,254,253,255,256,257,259,261],"l":[404,409,411,409,415,416,407,409,407,406,407,409,406,400,391,391,393,390,391,380,378,384,394,391,385,385,385,379,380,368,361,365,360,360,353,353,355,360,354,340,342,347,368,362,360,355,351,351,355,354,363,371,368,358,358,358,355,356,356,358,359,358,357,357,359,356,353,357,359,358,358,359,356,358,359,359,359,359,358,357,355,355,354,355,358,358,359,357,325,329,329,349,352,360,359,357,359,363,353,348,343,341,342,344,343,341,340,328,326,326,323,321,327,329,327,326,326,319.1,320.1,323,323,321,318,317,316,316,317,317,316,322,317,316,317,317,323,324,317,316,317,317,314,313,314,305,300,276,274,280,282,259,262,260,255,255,250,240,243,243,244,248,244,242,246,252,251,246,249,251,249,248,251,253,248,250,248,250,248,250,253,256],"c":[413,429,417,417,423,416,409,410,409,408,414,411,407,403,391,394,395,391,394,380,390,399,394,391,385,393,385,380,382,368,362,366,364,362,357,358,363,365,355,346,358,351,375,373,362,360,352,351,361,360,371,373,375,360,360,360,357,359,359,360,360,361,357,360,359,356,360,360,361,358,360,359,358,359,360,361,360,360,359,358,355,357,355,360,359,360,361,358,336,332,349,357,376,368,363,365,365,363,353,348,345,348,347,348,343,341,341,330,328,331,326,331,332,332,327,327,327,320.1,324,326,326,322,320,320,322,316,319,320,322,328,318,318,321,321,324,326,321,318,318,318,319,315,316,309,301,279,276,285,289,270,272,261,257,259,255,242,246,243,249,250,244,246,253,257,252,252,255,254,253,250,256,256,254,252,251,254,252,252,259,259],"v":[249500,243200,256400,209400,155300,140900,198000,164900,123700,132900,179100,67200,115100,216800,298200,147800,96200,157300,165400,308200,141100,170500,92300,105600,125100,86500,81500,176800,114400,367400,284900,136500,193500,154900,291900,129800,128800,192200,216500,386800,167600,193200,1471400,311300,391600,284000,185100,172300,269100,138900,365100,131100,163000,479900,304200,151800,259300,133300,284800,683200,517400,316300,357700,183800,334200,246100,375000,463200,421200,255900,268900,663700,329800,201000,293900,408400,502200,661700,296700,276700,362300,144900,263600,240600,138000,194400,206700,322700,1668600,759700,1358900,536000,729600,685300,718000,539400,242600,186500,464700,356600,331100,497600,229200,258400,226400,212200,167200,848900,470200,303100,558200,372200,285300,219500,311400,283300,353400,394000,379000,362300,265200,308100,502500,317800,279600,359000,467900,323500,368700,337600,613800,480500,202400,327600,442600,307200,375300,203200,202800,203700,1837800,490000,311600,737400,556300,1273600,589400,491300,567900,1130200,761900,890900,550600,504800,603500,1127300,534200,322200,324500,413900,482900,395200,786900,420700,342800,521700,245600,213200,471600,485000,312200,424600,369500,294400,470600,550400,826800,480200,445900,314300],"yr":{"d":["2026-04-02"],"o":[417.0],"h":[429.0],"l":[240.0],"c":[259.0],"v":[68061300]}},"fy":[],"extra":{"mcap":null,"ev_ebitda":null,"fscore":null,"payout":null,"beta":null,"cagr":null,"dy":null,"roe":null,"opm":null,"eqr":null,"per":null,"pbr":null,"sec_per":14.23,"sec_pbr":1.04,"sec_roe":7.910018013417869,"sec_opm":9.115,"sec_eqr":66.59,"rank":"","nsec":""},"kb":null,"ks":{"d":"2026-11-11","t":"15:30","fye":"2027-03-31","q":2,"pe":"2026-09-30","std":"日本基準","cons":"連結","fix":"","rev":38068000000.0,"revy":null,"op":-440000000.0,"opy":null,"odp":-405000000.0,"odpy":null,"pbt":null,"pbty":null,"ni":5902000000.0,"niy":null,"eps":84.72,"frev":81000000000.0,"fop":1270000000.0,"fodp":1410000000.0,"fpbt":null,"fni":7230000000.0,"fdps":10.0,"fdate":"","rl":"売上高"},"srow":{"c":"544A","n":"ＧＭＳグループ","m":"プライム","s":"機械","d":"2026-12-25","p":259,"chg":0,"ts":-32,"tt":-19,"to":-40,"lv":{"atr":7,"atrp":2.7,"mode":"dip","inB":13,"in":[249,254],"stopB":14,"stop":243,"t1":261,"t1B":28,"t2":284,"t2B":29,"rr":1.1,"trail":241,"trailB":4,"hot":0},"tc":[-1,0.17,-0.38,-0.26,0.6,0.03,-0.82,-0.22],"tr":[2.9,-11.4,null,0,0.97,1,-1,1,49.5,91,44,1.13,60.4,429,31.6],"te":[],"hp0":242,"hpk":0.0860861,"hp":[976,929,906,906,929,860,894,906,929,999,883,883,918,918,953,976,918,883,883,883,894,848,860,778,685,430,395,500,546,325,348,221,174,197,151,0,46,12,81,93,23,46,128,174,116,116,151,139,128,93,163,163,139,116,105,139,116,116,197,197],"hs":[-18,-22,-23,-25,-23,-23,-21,-18,-14,-12,-14,-17,-17,-15,-11,-8,-11,-12,-14,-15,-10,-10,-7,-13,-21,-35,-38,-39,-35,-39,-35,-38,-37,-37,-38,-41,-41,-41,-40,-39,-43,-41,-43,-41,-40,-38,-38,-39,-41,-39,-43,-41,-39,-41,-39,-36,-37,-33,-34,-32],"fs":null},"smeta":{"tw":{"hi52":0.25,"lv":0.25,"ma":0.15,"ichi":0.1,"macd":0.05,"rsi":0.05,"bb":0.05,"vol":0.1},"fw":{"val":0.55,"prof":0.1,"grow":0.05,"safe":0.1,"fs":0.1,"cash":0.1},"levels":{"t":[40,15,-15,-30],"f":[45,20,-5,-20],"tr":[50,20,-20,-50],"os":[70,35,-35,-70],"ad":[60,40,-40,-60]},"names":["良好","やや良好","中立","弱い","避ける"]},"jk":{"score":32.0,"ratio":73.18666666666667,"buy":1646700.0,"sell":22500.0,"dbuy":42200.0,"dsell":-7900.0,"days":3.556095917626937,"pl":-9.200332460312765,"lend":22.32967032967033,"short":2.76,"judge":"需給悪い","memo":"倍率20倍超-10・大口の空売りが多い（売り方優勢）-3・上値にしこり-5","asof":"2026-12-24","flag":"","kind":"貸借"},"val":null,"shape":{"r":4,"k":3,"name":"下げ渋る","s":-23.0,"q":5.4},"an":null,"co":null,"sn":null,"ai":{"asof":"2026-12-25","cur":"円","px":259.0,"liq":true,"n":1938,"h":{"1":[0.467,1509,0.485,563,-0.024,0.024,-0.019,0.019,[-9,3,-8],0.0,0.001],"5":[0.499,1318,0.495,340,-0.051,0.054,-0.05,0.05,[3,-9,6],0.0,0.003],"20":[0.537,839,0.504,927,-0.099,0.117,-0.133,0.111,[11,12,-13],0.008,-0.001],"60":[0.502,1009,0.538,866,-0.177,0.186,-0.3,0.251,[11,-13,10],-0.006,0.001]},"g":["勢い（1〜2週間）","直近の1日","1〜3か月の流れ","半年〜1年の流れ","高値・安値からの位置","値動きの荒さ","出来高","売買代金の大きさ","割安さ・財務の質","値動きの形（直近1週間）","値動きの形（2〜4週間前）","値動きの形（1〜3か月前）","値動きの形（3〜6か月前）"],"ref":[["会社予想の修正（60日）","決算","修正なし",0],["通期予想の達成率","決算","標準より-79pt",-1],["大口の空売り","需給","2.8%",-1],["信用買い残（発行株数比）","需給","2.3%",-1],["信用倍率","需給","73.2倍",-1]],"used":["割安・質"],"bt":{"1":[0.5456,0.5464,0.4461,0.4947,0.4935,0.4461],"5":[0.5218,0.5068,0.4699,0.5123,0.4725,0.4699],"20":[0.5552,0.5477,0.5244,0.5175,0.4888,0.5244],"60":[0.5715,0.5745,0.5581,0.5376,0.5248,0.5581]}},"gen":"2026-12-26 14:12"};</script>
+<script src="assets/one.js?v=202612261411"></script>
+<!--mobile-fix-spacer--><div class="mf-spacer" aria-hidden="true"></div><!--/mobile-fix-spacer--></body>
+</html>

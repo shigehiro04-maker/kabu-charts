@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!--kb-theme:v3--><script>(function(){var d=document.documentElement,
+m=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=m&&m[1];
+if(!t){try{t=localStorage.getItem('fdb-theme')}catch(e){}}
+if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
+try{if(window.top!==window.self)d.classList.add('kb-embed')}catch(e){d.classList.add('kb-embed')}})();</script>
+<style id="kb-theme">
+:root{--kb-fg:#1f1f1e;--kb-line:#d6d5ce;--kb-hover:rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}
+/* スイッチ本体（トラック） */
+:root{--kb-trk:#e8e7e1;--kb-knob:#fff;--kb-ico:#d08a00;--kb-dim:#a9a79f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}}
+:root[data-theme="dark"]{--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}
+:root button.kb-theme.kb-theme{-webkit-appearance:none;appearance:none;position:relative;display:inline-block;box-sizing:border-box;
+width:54px;height:30px;min-width:54px;min-height:0;padding:0;border:1px solid var(--kb-line);border-radius:15px;background:var(--kb-trk);
+color:var(--kb-fg);font-size:0;line-height:0;cursor:pointer;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);vertical-align:middle;flex-shrink:0;
+overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+:root button.kb-theme.kb-theme:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}
+:root button.kb-theme.kb-theme svg{display:block;width:100%;height:100%}
+/* 両端の小さなアイコン（つまみが無い側だけ見える） */
+:root button.kb-theme.kb-theme .kb-trk{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;color:var(--kb-dim);transition:opacity .3s}
+:root button.kb-theme.kb-theme .kb-l{left:7px;opacity:0}
+:root button.kb-theme.kb-theme .kb-r{right:7px;opacity:1}
+/* つまみ */
+:root button.kb-theme.kb-theme .kb-knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--kb-knob);
+color:var(--kb-ico);box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.06);transform:translateX(0);
+transition:transform .32s cubic-bezier(.3,1.35,.5,1),background .3s,color .3s}
+:root button.kb-theme.kb-theme:active .kb-knob{width:28px}
+:root button.kb-theme.kb-theme .kb-knob svg{position:absolute;inset:0;margin:auto;width:15px;height:15px;transition:opacity .25s,transform .35s}
+:root button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:1;transform:none}
+:root button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+/* ダーク表示中：つまみを右へ */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-l{opacity:1}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-r{opacity:0}}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-l{opacity:1}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-r{opacity:0}
+@media (prefers-reduced-motion:reduce){:root button.kb-theme.kb-theme *{transition:none!important}}
+/* 全ページ共通の置き場所：ページ右上の角 */
+:root button.kb-theme.kb-theme.kb-corner{position:absolute;top:12px;right:16px;z-index:60;margin:0;float:none}
+@media (max-width:700px){:root button.kb-theme.kb-theme.kb-corner{top:10px;right:12px}}
+/* 右上のスイッチの下に見えない「よけ」を置き、見出しの文字やボタンがスイッチと重ならないようにする */
+.kb-spacer{float:right;width:84px;height:46px;pointer-events:none}
+@media (max-width:700px){.kb-spacer{width:76px;height:44px}}
+html.kb-embed .kb-spacer{display:none}
+html.kb-embed button.kb-theme[data-kb]{display:none}
+
+</style><!--/kb-theme-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>581A ＧＯ｜分析ダッシュボード</title>
+<script>(function(){let t;try{t=localStorage.getItem('fdb-theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/one.css?v=202612261411">
+<!--mobile-fix:v1--><style id="mobile-fix">
+.mf-spacer{display:none}
+html.mf-sa .mf-spacer{display:block;height:calc(env(safe-area-inset-bottom,0px) + 110px)}
+html.mf-sa .detail .inner{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 140px)}
+</style><script>(function(){try{if(window.top!==window.self)return;
+var sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+var touch=matchMedia('(pointer: coarse)').matches;
+if(sa||touch)document.documentElement.classList.add('mf-sa');}catch(e){}})();</script><!--/mobile-fix--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--><!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/kabu-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/kabu-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/kabu-charts/apple-touch-icon.png?v=4"><!--/site-icon--></head>
+<body><!--kb-btn--><button class="tbtn kb-theme kb-corner" id="theme" type="button" aria-label="明暗を切り替え（ライト／ダーク）" title="明暗を切り替え（ライト／ダーク）"><span class="kb-trk kb-l"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg></span><span class="kb-trk kb-r"><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span><span class="kb-knob"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span></button><div class="kb-spacer" aria-hidden="true"></div><!--/kb-btn-->
+<div class="wrap">
+<header>
+  <h1 id="h-name"></h1><span class="cd" id="h-code"></span>
+  <span class="px" id="h-px"></span><span class="chg" id="h-chg"></span>
+  <span class="meta" id="h-meta"></span>
+  <span class="sp"><button class="tbtn" id="watchbtn" hidden>☆ 監視銘柄に追加</button><a class="tbtn" href="../index.html" style="text-decoration:none">トップ</a><a class="tbtn" href="index.html" style="text-decoration:none">銘柄一覧</a></span>
+</header>
+<div class="wbox" id="wbox" hidden></div>
+<div class="valline" id="valline" hidden></div>
+<div class="co1"><p class="biz" id="biz"></p>
+<p class="bizlink" id="bizlink" hidden></p>
+<p class="empline" id="empline" hidden></p></div>
+
+<section class="card" id="sigcard">
+  <div class="hero">
+    <div>
+      <div class="big" id="big"></div>
+      <div class="n1" id="notes"></div>
+      <div class="plan" id="plan"></div>
+    </div>
+    <div class="quad" id="quad"></div>
+  </div>
+  <div class="sigfoot"><button class="tgl" id="sig-tgl" aria-expanded="false" title="内訳・推移"><span class="tri">▾</span> 内訳</button></div>
+  <div class="sigdet" id="sigdet" hidden>
+    <div><h5>テクニカルの内訳</h5><div id="partsT"></div></div>
+    <div><h5>ファンダメンタルの内訳</h5><div id="partsF"></div></div>
+    <div><h5>テクニカルスコアの推移</h5><div class="spk" id="spk"></div></div>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="lcol">
+  <section class="card" id="chartcard">
+    <div id="cbar"><h2>チャート</h2>
+      <button id="b-tf" type="button"></button><button type="button" data-pg="tr">トレンド<s>系</s><em></em></button><button type="button" data-pg="os">オシレーター<s>系</s><em></em></button><button type="button" data-pg="sg"><s>売買</s>サイン<em></em></button><button type="button" id="b-ln">線</button>
+      <span class="gap"></span><a id="b-one" title="個別チャートを開く">個別 ›</a><button id="b-big" type="button" title="画面いっぱいに広げる" aria-label="画面いっぱいに広げる"><svg viewBox="0 0 20 20"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></button>
+    </div>
+    <div class="cpop" id="tpop" hidden></div>
+    <div class="cpop" id="lpop" hidden><button data-t="cur" class="on">カーソル</button><button data-t="line">トレンドライン</button><button data-t="hl">水平線</button><button data-t="fib">フィボナッチ</button><button data-t="ms">ものさし（値幅と率）</button><hr><button data-x="u">最後の線を消す</button><button data-x="c">線をすべて消す</button></div>
+    <div class="cpop" id="ch-det" data-g="tr" hidden>
+      <div class="ctab"><button type="button" data-pg="tr">トレンド系<em></em></button><button type="button" data-pg="os">オシレーター系<em></em></button><button type="button" data-pg="sg">売買サイン<em></em></button><button type="button" id="cdx" aria-label="閉じる">×</button></div>
+      <div class="lg p-tr"><label><input type="checkbox" id="cb-vp" checked>価格帯別出来高を重ねる</label></div>
+      <div id="indsel"></div>
+      <div class="p-sg">
+        <div class="lg"><label><input type="checkbox" id="cb-mk" checked>売買サインを表示</label><label><input type="checkbox" id="cb-lv" checked>IN・利確・損切りの線を表示</label></div>
+        <div class="lg sgopt" id="sgopt"><span class="sgkinds" id="sgkinds"></span></div>
+        <div class="lg sgopt" id="sgopt2">
+          <div class="seg" id="sgstyle"><button type="button" data-st="label">ラベル（買・売）</button><button type="button" data-st="tri">大きい三角</button></div>
+          <label><input type="checkbox" id="sgvl">縦線も引く</label>
+          <button type="button" class="sgbtn" id="sgdef">既定に戻す</button><button type="button" class="sgbtn" id="sgnone">すべて外す</button>
+        </div>
+        <div class="lvbar" id="lvbar"></div>
+      </div>
+    </div>
+    <div id="chart"><canvas id="ccv"></canvas><div id="cleg"></div><div id="vmt" class="seg" hidden><button type="button" data-m="v">出来高</button><button type="button" data-m="a">売買代金</button></div><div id="chint" hidden></div><div id="cmsg" hidden></div></div>
+    <div id="cbot"><div id="crg"></div><span class="gap"></span><button id="cz-out" type="button" title="縮小" aria-label="縮小">−</button><button id="cz-in" type="button" title="拡大" aria-label="拡大">＋</button></div>
+  </section>
+  <section class="card" id="bscard"><div class="bsgrid"><div class="fp" id="fp-bs"></div><div class="fp" id="fp-holders"></div></div></section>
+  </div>
+
+  <div class="rcol">
+  <section class="card" id="jkcard">
+    <h2><span style="white-space:nowrap">需給</span> <span class="hint" id="jk-hint"></span><a class="jklink" id="jk-link" href="#">需給分析で詳しく ›</a></h2>
+    <div class="jkg" id="jkg"></div>
+    <div class="jkf" id="jkf"></div>
+  </section>
+  <section class="card" id="fundcard">
+    <h2>ファンダメンタル <span class="hint" id="f-hint"></span></h2>
+    <div class="jcards" id="jcards"></div>
+    <div class="fgrid" id="fgrid"><div class="fp" id="fp-annual"></div><div class="fp" id="fp-cf"></div><div class="fp" id="fp-q"></div><div class="fp" id="fp-div"></div></div>
+    <div class="meta" id="fmeta"></div>
+  </section>
+  </div>
+</div>
+<section class="card" id="ancard" hidden>
+  <h2><span style="white-space:nowrap">アナリスト予想</span> <span class="hint" id="an-hint"></span><a class="jklink" id="an-link" href="../list.html#rank=an:cnt">アナリスト予想ランキング ›</a></h2>
+  <div class="angrid"><div id="an-t"></div><div id="an-b"></div><div class="ancs" id="an-cw"><div id="an-cs"></div><div id="an-ct"></div></div><div id="an-c"></div></div>
+  <div class="anfoot"><button class="tgl" id="an-tgl" aria-expanded="false"><span class="tri">▾</span> <span class="pc">アナリストごとの目標株価・投資判断</span><span class="sp">業績予想・決算サプライズ・アナリスト別</span></button></div>
+  <div id="an-det" hidden><div id="an-u"></div></div>
+</section>
+<section class="card" id="aicard" hidden>
+  <h2><span style="white-space:nowrap">AI予想</span> <span class="hint" id="ai-hint"></span><a class="jklink" href="../ai_yosou.html#rk">AI予想ランキング ›</a></h2>
+  <div class="aigrid"><div id="ai-t"></div><div id="ai-fan"></div></div>
+  <div id="ai-ref"></div>
+</section>
+<section class="card" id="sncard" hidden>
+  <h2><span style="white-space:nowrap">センチメント</span> <span class="hint" id="sn-hint"></span><a class="jklink" href="../sentiment.html#rk">センチメントランキング ›</a></h2>
+  <div class="sngrid"><div id="sn-n"></div><div id="sn-f"></div><div id="sn-r"></div></div>
+</section>
+<section class="card" id="cocard" hidden>
+  <h2><span style="white-space:nowrap">同業他社・関連企業</span> <span class="hint" id="co-hint"></span></h2>
+  <div class="cogrid"><div id="co-peer"></div><div id="co-rel"></div></div>
+</section>
+<footer><span></span><span id="gen"></span></footer>
+</div>
+<div id="tip"></div>
+<script src="assets/watch.js"></script>
+<script>const DATA={"info":{"code":"581A","name":"ＧＯ","market":"グロース","sector":"情報・通信業","date":"2026-12-25","price":3440.0,"chg":65.0,"chgp":1.925925925925926,"biz":"タクシー配車アプリを開発・運営し、タクシー会社向けの業務デジタル化支援や脱炭素化サービスも提供する。","url":"https://goinc.jp","fdate":"2026-05-31"},"px":{"show":750,"d":["2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"],"o":[2910,2740,2689,2391,2330,2299,2297,2420,2249,2216,2240,2221,2255,2200,2450,2497,2517,2615,2499,2450,2450,2850,2950,2731,2875,2900,3100,3040,3000,2900,3035,3010,2964,2815,2880,2903,3080,3100,3400,3645,3600,3460,3655,3525,3500,3455,3590,3690,3800,3900,3950,4140,4450,4210,4165,4000,3825,3640,3515,3350,3400,3195,3170,3520,3640,3145,3180,3240,3330,3200,3190,3180,3420,3510,3600,3660,3760,3785,3620,3655,3675,3400,3165,3175,3090,3035,3210,3090,3120,3300,3240,3200,3155,3025,3165,3100,2812,2793,3030,3135,3200,3025,2789,2680,2755,2668,2564,2603,2493,2501,2613,2699,2502,2603,2720,2811,2835,2884,3070,3045,3155,3240,3175,3005,3050,3155,3190,3250,3320,3370,3355],"h":[2948,2845,2689,2400,2378,2339,2495,2476,2289,2305,2246,2281,2322,2405,2555,2666,2708,2649,2499,2585,2480,2950,3175,2837,2922,3050,3255,3095,3030,3160,3130,3060,2988,2932,2921,3090,3195,3320,3650,3765,3690,3620,3690,3580,3530,3620,3670,3920,3960,3925,4230,4490,4580,4465,4235,4000,4030,3660,3530,3500,3425,3255,3275,3560,3645,3255,3225,3425,3435,3280,3270,3460,3460,3585,3695,3715,3825,3820,3820,3705,3700,3490,3240,3190,3095,3150,3270,3215,3220,3365,3355,3265,3200,3170,3175,3140,2912,2971,3165,3215,3225,3030,2795,2803,2758,2707,2640,2635,2540,2638,2733,2699,2567,2739,2852,2859,2955,3080,3080,3295,3240,3250,3210,3050,3175,3195,3255,3325,3380,3395,3450],"l":[2525,2600,2456,2215,2256,2061,2255,2208,2163,2168,2167,2131,2193,2180,2406,2462,2517,2485,2350,2422,2362,2783,2752,2559,2643,2713,2989,2886,2866,2820,2970,2957,2750,2758,2828,2894,3020,3045,3400,3510,3460,3430,3405,3425,3320,3385,3530,3535,3770,3790,3870,4060,4310,4200,3925,3780,3735,3400,3380,3285,3260,3170,3110,3330,3140,3125,3045,3240,3180,3140,3130,3165,3350,3435,3515,3605,3675,3585,3605,3545,3455,3390,2927,3030,2882,3020,3105,3085,3090,3235,3185,3135,3100,2975,2988,3020,2785,2793,3030,3130,3015,2840,2711,2660,2595,2621,2493,2554,2449,2488,2613,2491,2460,2586,2704,2722,2812,2871,2945,3030,3120,3090,3080,2915,3000,3110,3175,3205,3265,3305,3315],"c":[2640,2689,2471,2298,2325,2197,2431,2249,2185,2247,2204,2255,2201,2376,2547,2500,2611,2505,2408,2474,2450,2950,2831,2794,2806,3030,3130,2998,2946,3045,3065,2964,2815,2885,2878,3080,3155,3290,3645,3605,3475,3600,3455,3520,3395,3575,3640,3870,3875,3835,4150,4445,4335,4375,3935,3790,3920,3510,3480,3430,3330,3190,3245,3430,3145,3180,3170,3325,3220,3165,3140,3435,3385,3540,3625,3700,3730,3670,3640,3605,3460,3445,3185,3090,2933,3140,3110,3155,3210,3240,3225,3220,3150,3155,3065,3075,2790,2899,3135,3155,3015,2860,2726,2764,2668,2656,2531,2560,2490,2613,2684,2505,2510,2687,2830,2817,2947,3080,2997,3280,3150,3200,3125,3050,3165,3130,3250,3315,3345,3375,3440],"v":[21592200,7871000,5489300,4945000,2579200,3617800,7478000,3580400,1621500,1403500,1408600,1944600,1421200,1959100,3385400,3001300,3035400,1891300,2100300,1273200,2127800,5309400,11981800,4647400,3808500,6494200,4698500,3240500,2267600,3358000,1994100,1593900,2881900,1515900,897300,1627200,1589100,2509000,2780400,2080400,1289000,1441400,1244100,1000100,1337600,1328500,1170500,2727900,2063400,1054100,3220500,4100300,4008100,2424100,3860100,2997600,4243400,5985200,4109100,2868400,2325100,1574300,1288400,6148100,7923400,3304100,4110700,4651400,2744600,1789600,2041000,2882000,1411100,2136700,2892400,1831100,2580800,2370700,2321200,2211100,1714300,2395500,8410800,2382700,4515200,2300700,1744800,1326600,989500,1386400,1270300,4931800,1309400,1382500,1266600,1312500,2880200,1273400,1185500,673100,785400,1588400,2441600,1168000,1311800,972500,2048100,1072900,1148800,1005700,1186200,3326800,1394100,1957600,1769700,2076900,1815700,2813700,1763700,2381500,1106500,1255100,1015600,1564500,897200,815600,823300,932000,970200,1021300,991900],"yr":{"d":["2026-06-16"],"o":[2910.0],"h":[4580.0],"l":[2061.0],"c":[3440.0],"v":[350086500]}},"fy":[{"fy":"2024-05","sales":23955000000.0,"op":-1910000000.0,"ni":-3307000000.0,"opm":-7.97,"ocf":-1121000000.0,"fcf":-2201000000.0,"eqr":30.16,"roe":-23.457227975599377,"per":null},{"fy":"2025-05","sales":31434000000.0,"op":2728000000.0,"ni":2000000000.0,"opm":8.68,"ocf":5041000000.0,"fcf":4259000000.0,"eqr":28.58,"roe":12.263167576184928,"per":null},{"fy":"2026-05","sales":41446000000.0,"op":7042000000.0,"ni":8838000000.0,"opm":16.99,"ocf":9609000000.0,"fcf":8818000000.0,"eqr":32.6,"roe":35.451909152296636,"per":null}],"extra":{"mcap":2819.48248,"ev_ebitda":32.26820756925478,"fscore":8.0,"payout":0.0,"beta":null,"cagr":31.56,"dy":0.0,"roe":35.451909152296636,"opm":16.99,"eqr":32.6,"per":30.23,"pbr":10.72,"sec_per":16.22,"sec_pbr":2.18,"sec_roe":13.540840602696273,"sec_opm":10.24,"sec_eqr":62.99,"rank":"225.0","nsec":"604"},"kb":{"annual":[{"fy":"24/5期","fyEnd":"2024-05-31","fc":null,"disc":null,"rev":23955.0,"op":-1910.0,"odp":null,"ni":-3307.0,"opm":-0.07973283239407222,"ocf":-1121.0,"icf":-930.0,"fcf":-486.0,"cash":21032.0,"frcf":-2051.0,"dps":0.0,"payout":null,"eps":-42.57},{"fy":"25/5期","fyEnd":"2025-05-31","fc":null,"disc":null,"rev":31434.0,"op":2728.0,"odp":null,"ni":2000.0,"opm":0.08678500986193294,"ocf":5041.0,"icf":-793.0,"fcf":-131.0,"cash":28727.0,"frcf":4248.0,"dps":0.0,"payout":0.0,"eps":25.75},{"fy":"26/5期","fyEnd":"2026-05-31","fc":null,"disc":null,"rev":41446.0,"op":7042.0,"odp":6457.0,"ni":8838.0,"opm":0.1699078318776239,"ocf":9609.0,"icf":-512.0,"fcf":533.0,"cash":37180.0,"frcf":9097.0,"dps":0.0,"payout":0.0,"eps":113.78}],"fc":{"fy":"27/5期予","fyEnd":"2027-05-31","fc":true,"disc":"2026-10-15","rev":48500.0,"op":13000.0,"odp":13100.0,"ni":11200.0,"dps":0.0,"eps":null,"opm":0.26804123711340205,"payout":null},"quarters":[{"fy":"27/1Q","fyEnd":"2027-05-31","perEnd":"2026-08-31","perSt":"2026-06-01","disc":"2026-10-15","rev":12243.0,"op":3042.0,"odp":3023.0,"ni":2476.0,"opm":0.24846851261945602}],"odpName":"経常利益","holders":{"asof":"2026-05-31","filed":"2026-08-28","issued":77679600.0,"treasury":null,"holders":[["日本交通ホールディングス(株)",20000000.0,0.2575],["(株)ディー・エヌ・エー",20000000.0,0.2575],["(株)NTTドコモ",14198400.0,0.1828],["トヨタ自動車(株)",5000000.0,0.0644],["グローバルグロースホールディングスツー(同)",4935200.0,0.0635],["あいおいニッセイ同和損害保険(株)",4798500.0,0.0618],["(株)SMBC信託銀行",1700000.0,0.0219],["KDDI(株)",1500000.0,0.0193],["Kakao Mobility Corp.",1000000.0,0.0129],["東京センチュリー(株)",1000000.0,0.0129]]},"bs":[{"fy":"25/5","fyEnd":"2025-05-31","std":"JP","ta":57073.0,"tl":39524.0,"na":17548.0,"noCA":false,"cash":25148.0,"recv":3291.0,"inv":501.0,"oca":24968.0,"ppe":317.0,"onca":2848.0,"pay":2105.0,"ocl":34796.0,"ncl":2623.0,"eq":16092.0,"oeq":1456.0},{"fy":"26/5","fyEnd":"2026-05-31","std":"JP","ta":76471.0,"tl":48624.0,"na":27846.0,"noCA":false,"cash":34584.0,"recv":4164.0,"inv":59.0,"oca":29818.0,"ppe":275.0,"onca":7571.0,"pay":2741.0,"ocl":44588.0,"ncl":1295.0,"eq":24930.0,"oeq":2916.0}]},"ks":{"d":"2026-10-15","t":"15:30","fye":"2027-05-31","q":1,"pe":"2026-08-31","std":"日本基準","cons":"連結","fix":"","rev":12243000000.0,"revy":null,"op":3042000000.0,"opy":null,"odp":3023000000.0,"odpy":null,"pbt":null,"pbty":null,"ni":2476000000.0,"niy":null,"eps":30.98,"frev":48500000000.0,"fop":13000000000.0,"fodp":13100000000.0,"fpbt":null,"fni":11200000000.0,"fdps":0.0,"fdate":"","rl":"売上高"},"srow":{"c":"581A","n":"ＧＯ","m":"グロース","s":"情報・通信業","d":"2026-12-25","p":3440,"chg":1.93,"ts":-26,"tt":45,"to":-74,"lv":{"atr":150,"atrp":4.4,"mode":"dip","inB":48,"in":[3095,3190],"stopB":69,"stop":2915,"t1":3450,"t1B":24,"t2":3825,"t2B":16,"rr":1.3,"trail":3060,"trailB":4,"hot":1},"tc":[-0.46,-1,0.45,0.46,0.38,-0.76,-0.72,0.48],"tr":[16.1,9.4,null,1,1.37,0,0,1,65.1,86,62,0.64,75.1,4580,62.6],"te":[],"hp0":2490,"hpk":1.24124,"hp":[761,721,846,914,975,999,951,926,898,781,769,560,483,357,524,500,536,580,604,592,588,532,536,463,471,242,330,520,536,423,298,190,221,143,134,33,56,0,99,156,12,16,159,274,263,368,475,408,636,532,572,512,451,544,516,612,665,689,713,765],"hs":[-61,-58,-62,-38,-36,-38,-36,-37,-36,-34,-35,-44,-52,-54,-53,-50,-51,-49,-44,-45,-51,-55,-56,-61,-62,-63,-67,-67,-65,-64,-63,-64,-64,-61,-65,-64,-64,-65,-67,-65,-61,-60,-61,-57,-58,-53,-46,-50,-46,-54,-46,-48,-55,-48,-48,-39,-35,-31,-29,-26],"fs":-19,"fc":[-0.67,0.5,1,-0.5,0.78,0.52],"fr":[30.2,10.72,3,"予想PER",35.5,3,17,31.9,31.6,5,32.6,2,8,3.1,0,0,32.3],"ff":["一時要因の疑い"],"fp":"2026-05-31","dv":53.5,"mc":2819},"smeta":{"tw":{"hi52":0.25,"lv":0.25,"ma":0.15,"ichi":0.1,"macd":0.05,"rsi":0.05,"bb":0.05,"vol":0.1},"fw":{"val":0.55,"prof":0.1,"grow":0.05,"safe":0.1,"fs":0.1,"cash":0.1},"levels":{"t":[40,15,-15,-30],"f":[45,20,-5,-20],"tr":[50,20,-20,-50],"os":[70,35,-35,-70],"ad":[60,40,-40,-60]},"names":["良好","やや良好","中立","弱い","避ける"]},"jk":{"score":45.0,"ratio":13.531328320802006,"buy":1619700.0,"sell":119700.0,"dbuy":-27000.0,"dsell":-1700.0,"days":1.0898381357893774,"pl":0.34750807921819504,"lend":505.8,"short":4.14,"judge":"中立","memo":"倍率高め-5・買残軽い+3・大口の空売りが多い（売り方優勢）-3","asof":"2026-12-24","flag":"","kind":"貸借"},"val":{"f":2752.3,"mean":2995.8,"mode":4172.9,"sd":979.9,"cv":32.7,"va":2807,"lo":1878,"f0":2752.3,"hi":4191.1,"nm":6,"px":3440,"per":4191.1,"pbr":2246.3,"dcf":2976,"ddm":null,"h":2528.6,"rim":1878,"tk":4154.6,"adj":false,"adju":false,"rel":"高","note":"一時的な損益の疑い","asof":"2026-12-25"},"shape":{"r":2,"k":4,"name":"リバウンド","s":0.1,"q":24.3},"an":{"target":{"mean":3833.3333,"median":3900.0,"high":4200.0,"low":3400.0},"n":3,"rec_mean":1.33333,"rec":[["0m",1,2,0,0,0],["-1m",1,2,0,0,0],["-2m",1,2,0,0,0],["-3m",1,2,0,0,0]],"cur":"JPY","cur_rev":"JPY","est":{"0q":{"end":"2026-11-30","eps":34.505,"eps_lo":33.92,"eps_hi":35.09,"eps_n":2,"eps_ya":null,"eps_g":null,"rev":12075000000,"rev_lo":11800000000,"rev_hi":12200000000,"rev_n":4,"rev_ya":null,"rev_g":null,"t":[34.505,36.535,36.535,36.535,0.0],"up7":0,"up30":0,"dn7":1,"dn30":1},"+1q":{"end":"2027-02-28","eps":30.5,"eps_lo":26.84,"eps_hi":34.16,"eps_n":2,"eps_ya":null,"eps_g":null,"rev":12647250000,"rev_lo":12159000000,"rev_hi":13260000000,"rev_n":4,"rev_ya":null,"rev_g":null,"t":[30.5,32.53,32.53,32.53,0.0],"up7":1,"up30":1,"dn7":1,"dn30":1},"0y":{"end":"2027-05-31","eps":138.622,"eps_lo":136.65,"eps_hi":139.9,"eps_n":5,"eps_ya":113.78,"eps_g":21.8,"rev":50048000000,"rev_lo":48700000000,"rev_hi":51650000000,"rev_n":5,"rev_ya":41446000000.0,"rev_g":20.8,"t":[138.622,139.142,139.142,144.09,144.09],"up7":0,"up30":1,"dn7":1,"dn30":3},"+1y":{"end":"2028-05-31","eps":174.992,"eps_lo":164.8,"eps_hi":183.99,"eps_n":5,"eps_ya":138.622,"eps_g":26.2,"rev":56700000000,"rev_lo":53650000000,"rev_hi":59820000000,"rev_n":5,"rev_ya":50048000000,"rev_g":13.3,"t":[174.992,176.032,176.032,180.312,180.288],"up7":0,"up30":0,"dn7":1,"dn30":4}},"hist":[["2026-08-31",36.355,30.98,-14.8]],"ud":[],"fetched":"2026-12-23","pc":"JPY"},"co":{"cur":"円","ind":"Software - Application","emp":{"emp":606.0,"emp_nc":558.0,"temp":109.6,"age":38.4,"tenure":3.5,"salary":8794000,"asof":"2026-05-31"},"peers":[["581A","ＧＯ",2819.5,30.2,10.72,35.5,17,0,8794000],["3969","エイトレッド",104,14.5,1.88,12.8,36.2,2.5,5780000],["5244","ｊｉｇ．ｊｐ",72.4,6.1,1.39,23,13.5,1.7,6666000],["4492","ゼネテック",33.6,6.5,1.21,18.7,7.5,7.7,6070000],["4495","アイキューブドシステムズ",97.8,12.3,2.94,23.9,26.4,2.1,6119000]],"rel":[["2432","ディー・エヌ・エー","出資元",25.7],["7203","トヨタ自動車","大株主",6.44]],"rec":[]},"sn":null,"ai":{"asof":"2026-12-25","cur":"円","px":3440.0,"liq":true,"n":1938,"h":{"1":[0.453,1668,0.485,349,-0.045,0.043,-0.046,0.052,[-2,-6,8],-0.003,0.004],"5":[0.478,1581,0.495,253,-0.1,0.093,-0.108,0.118,[-6,4,-3],-0.007,0.009],"20":[0.455,1757,0.512,497,-0.199,0.182,-0.252,0.279,[-13,-11,-12],-0.02,0.013],"60":[0.397,1773,0.53,1458,-0.341,0.303,-0.492,0.498,[-13,-11,-12],-0.049,-0.032]},"g":["勢い（1〜2週間）","直近の1日","1〜3か月の流れ","半年〜1年の流れ","高値・安値からの位置","値動きの荒さ","出来高","売買代金の大きさ","割安さ・財務の質","値動きの形（直近1週間）","値動きの形（2〜4週間前）","値動きの形（1〜3か月前）","値動きの形（3〜6か月前）"],"ref":[["会社予想の修正（60日）","決算","修正なし",0],["通期予想の達成率","決算","標準より-2pt",0],["大口の空売り","需給","4.1%",-1],["信用買い残（発行株数比）","需給","2.0%",-1],["信用倍率","需給","13.5倍",0],["目標株価までの余地","アナリスト予想","+11%",0],["利益予想の修正（30日）","アナリスト予想","-0.4%",0]],"used":["割安・質"],"bt":{"1":[0.5456,0.5464,0.4461,0.4947,0.4935,0.4461],"5":[0.5218,0.5068,0.4699,0.5123,0.4725,0.4699],"20":[0.5552,0.5477,0.5244,0.5175,0.4888,0.5244],"60":[0.5715,0.5745,0.5581,0.5376,0.5248,0.5581]}},"gen":"2026-12-26 14:12"};</script>
+<script src="assets/one.js?v=202612261411"></script>
+<!--mobile-fix-spacer--><div class="mf-spacer" aria-hidden="true"></div><!--/mobile-fix-spacer--></body>
+</html>
